@@ -1,7 +1,7 @@
 import React, { useState } from 'react';
-import { Link, Navigate, useNavigate } from 'react-router-dom';
+import { Link, Navigate, useNavigate, useSearchParams } from 'react-router-dom';
 import { api, ApiError } from '../lib/api.js';
-import { useAuth } from '../lib/AuthContext.jsx';
+import { useAuth, homeFor } from '../lib/AuthContext.jsx';
 import { Field, Input, PasswordInput } from '../components/Field.jsx';
 
 // The API expects international format, e.g. +2348012345678. Accept 0803... and 234803... too.
@@ -13,14 +13,17 @@ function toE164(raw) {
 }
 
 export default function Register() {
-  const { isLoggedIn, login } = useAuth();
+  const { isLoggedIn, user, login } = useAuth();
   const navigate = useNavigate();
+  const [searchParams] = useSearchParams();
+  const [role, setRole] = useState(searchParams.get('as') === 'technician' ? 'TECHNICIAN' : 'CUSTOMER');
+  const isTech = role === 'TECHNICIAN';
   const [form, setForm] = useState({ fullName: '', email: '', phone: '', password: '' });
   const [fieldErrors, setFieldErrors] = useState({});
   const [error, setError] = useState('');
   const [loading, setLoading] = useState(false);
 
-  if (isLoggedIn) return <Navigate to="/home" replace />;
+  if (isLoggedIn) return <Navigate to={homeFor(user?.role)} replace />;
 
   const set = (key) => (e) => setForm((f) => ({ ...f, [key]: e.target.value }));
 
@@ -35,13 +38,14 @@ export default function Register() {
       email: form.email.trim(),
       password: form.password,
       phone: toE164(form.phone),
-      role: 'CUSTOMER',
+      role,
     };
 
     try {
       const { data } = await api.post('/auth/register', payload);
       login(data.accessToken, data.user);
-      navigate('/home'); // new sign-ups are customers
+      // Technicians set up their business profile first; customers go straight in.
+      navigate(role === 'TECHNICIAN' ? '/tech/profile' : '/home');
     } catch (err) {
       if (err instanceof ApiError && err.errors) {
         const map = {};
@@ -58,8 +62,22 @@ export default function Register() {
     <div className="max-w-[480px] mx-auto min-h-screen px-4 pt-2">
       <div className="text-center py-7 pb-2">
         <img src="/logo-320.png" alt="RepairHub logo" className="w-[84px] h-[84px] object-contain mx-auto mb-3.5" />
-        <h1 className="font-display text-ink text-[22px] font-semibold mb-1">Create your account</h1>
-        <p className="text-ink-mute text-[13px]">Find a verified technician in minutes</p>
+        <h1 className="font-display text-ink text-[22px] font-semibold mb-1">{isTech ? 'Join as a technician' : 'Create your account'}</h1>
+        <p className="text-ink-mute text-[13px]">{isTech ? 'Get repair requests from customers near you' : 'Find a verified technician in minutes'}</p>
+      </div>
+
+      <div className="grid grid-cols-2 gap-1 p-1 rounded-[9px] bg-steel-dim mb-4" role="group" aria-label="Account type">
+        {[['CUSTOMER', 'I need a repair'], ['TECHNICIAN', "I'm a technician"]].map(([val, label]) => (
+          <button
+            key={val}
+            type="button"
+            onClick={() => setRole(val)}
+            aria-pressed={role === val}
+            className={`py-2 rounded-[7px] text-[13px] font-semibold ${role === val ? 'bg-paper text-brand shadow-sm' : 'text-ink-mute'}`}
+          >
+            {label}
+          </button>
+        ))}
       </div>
 
       <form onSubmit={handleSubmit}>
@@ -80,7 +98,7 @@ export default function Register() {
         </Field>
         {error && <div className="field-error mb-2.5">{error}</div>}
         <button type="submit" className="btn-primary" disabled={loading}>
-          {loading ? 'Creating account…' : 'Create account'}
+          {loading ? 'Creating account…' : isTech ? 'Create technician account' : 'Create account'}
         </button>
       </form>
 

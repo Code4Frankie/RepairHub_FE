@@ -32,7 +32,9 @@ export default function TechInbox() {
 
       {!list && !error && <SkeletonCards n={3} />}
       {notVerified && (
-        <EmptyState icon="⏳" text="Your account is waiting for approval. You can quote on requests once an admin has verified you." />
+        <EmptyState icon="⏳" text="Your account is waiting for approval. You can quote on requests once an admin has verified you." action={
+          <Link to="/tech/profile" className="btn-primary btn-sm inline-flex">View my business profile</Link>
+        } />
       )}
       {error && !notVerified && <EmptyState icon="⚠️" text={error.message} />}
       {list && (

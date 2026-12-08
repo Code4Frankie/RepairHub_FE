@@ -16,6 +16,7 @@ import JobDetail from './pages/JobDetail.jsx';
 import Profile from './pages/Profile.jsx';
 import TechInbox from './pages/TechInbox.jsx';
 import TechRequestDetail from './pages/TechRequestDetail.jsx';
+import TechProfile from './pages/TechProfile.jsx';
 
 const BOTH = ['CUSTOMER', 'TECHNICIAN'];
 
@@ -36,6 +37,7 @@ export default function App() {
 
       {/* Technician screens */}
       <Route path="/tech" element={<ProtectedRoute roles={['TECHNICIAN']}><TechInbox /></ProtectedRoute>} />
+      <Route path="/tech/profile" element={<ProtectedRoute roles={['TECHNICIAN']}><TechProfile /></ProtectedRoute>} />
       <Route path="/tech/request/:id" element={<ProtectedRoute roles={['TECHNICIAN']}><TechRequestDetail /></ProtectedRoute>} />
 
       {/* Screens both roles use */}

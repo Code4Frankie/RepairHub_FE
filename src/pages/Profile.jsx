@@ -1,5 +1,5 @@
 import React from 'react';
-import { useLocation, useNavigate } from 'react-router-dom';
+import { Link, useLocation, useNavigate } from 'react-router-dom';
 import { useAuth } from '../lib/AuthContext.jsx';
 import { formatDate } from '../lib/format.js';
 import Shell from '../components/Shell.jsx';
@@ -31,6 +31,10 @@ export default function Profile() {
         <TicketRow><span className="text-ink-mute text-[13px]">Phone</span><span className="text-[13px]">{user.phone || '—'}</span></TicketRow>
         <TicketRow className="mt-1.5"><span className="text-ink-mute text-[13px]">Account type</span><span className="text-[13px]">{user.role === 'TECHNICIAN' ? 'Technician' : 'Customer'}</span></TicketRow>
       </Ticket>
+
+      {user.role === 'TECHNICIAN' && (
+        <Link to="/tech/profile" className="btn-outline mb-3 inline-flex">Business profile and approval status</Link>
+      )}
 
       <button className="btn-outline border-alert text-alert" onClick={handleLogout}>Log out</button>
     </Shell>

@@ -44,6 +44,9 @@ export default function Landing() {
           <Link to="/register" className="btn-primary">Create a free account</Link>
           <Link to="/login" className="btn-outline">I already have an account</Link>
         </div>
+        <p className="text-ink-mute text-[13px] mt-4">
+          Are you a technician? <Link to="/register?as=technician" className="text-brand font-semibold">Join RepairHub</Link>
+        </p>
         <div className="flex flex-wrap gap-2 justify-center mt-5">
           {CATEGORIES.map((c) => (
             <span key={c} className="text-[12px] text-ink-mute border border-line rounded-full px-3 py-1 bg-paper">{c}</span>
