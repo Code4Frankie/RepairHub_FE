@@ -2,6 +2,7 @@ import React, { useEffect, useState } from 'react';
 import { Link, useLocation } from 'react-router-dom';
 import { api } from '../lib/api.js';
 import { useAuth } from '../lib/AuthContext.jsx';
+import useUnread from '../lib/useUnread.js';
 import { REQUEST_STATUS, formatDateTime, humanize, shortId } from '../lib/format.js';
 import Shell from '../components/Shell.jsx';
 import { Ticket, TicketRow, Badge, Chip, SkeletonCards, EmptyState } from '../components/ui.jsx';
@@ -9,6 +10,7 @@ import { Ticket, TicketRow, Badge, Chip, SkeletonCards, EmptyState } from '../co
 export default function TechInbox() {
   const location = useLocation();
   const { user } = useAuth();
+  const unread = useUnread();
   const [list, setList] = useState(null);
   const [error, setError] = useState(null);
 
@@ -21,7 +23,7 @@ export default function TechInbox() {
   const notVerified = error?.code === 'NOT_VERIFIED';
 
   return (
-    <Shell title="Request inbox" activePath={location.pathname}>
+    <Shell title="Request inbox" activePath={location.pathname} actionIcon="🔔" actionHref="/notifications" showDot={unread > 0}>
       <p className="text-ink-mute text-[13px] mb-3.5">
         Hi, {user?.fullName?.split(' ')[0]}. These open requests match your categories and areas.
       </p>

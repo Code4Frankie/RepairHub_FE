@@ -76,3 +76,38 @@ const ICON_RULES = [
   [/carpentry|carpenter/i, '🪚'], [/print/i, '🖨️'],
 ];
 export const iconForCategory = (name = '') => (ICON_RULES.find(([rx]) => rx.test(name)) || [, '🔧'])[1];
+
+export const CLAIM_STATUS = {
+  OPEN: { label: 'Open', cls: 'badge-open' },
+  ACCEPTED: { label: 'Accepted', cls: 'badge-progress' },
+  DECLINED: { label: 'Declined', cls: 'badge-alert' },
+  RESOLVED: { label: 'Resolved', cls: 'badge-success' },
+};
+
+// Readable text for in-app notifications. Unknown types fall back to a humanized name.
+const stageLabel = (s) => (s ? humanize(s).toLowerCase() : 'updated');
+export const notificationText = (n) => {
+  const p = n.payload || {};
+  switch (n.type) {
+    case 'JOB_STATUS_CHANGED': return `Your job is now ${stageLabel(p.status)}.`;
+    case 'JOB_UPDATE': return 'Your technician posted an update on your job.';
+    case 'JOB_COMPLETED': return 'Your job is complete. Your warranty has started.';
+    case 'JOB_SENT_BACK': return 'The customer sent the job back for another look.';
+    case 'JOB_CANCELLED': return 'A job was cancelled.';
+    case 'CHANGE_REQUESTED': return 'Your technician proposed a change to the price. Please review it.';
+    case 'CHANGE_DECIDED': return p.decision === 'APPROVE' ? 'The customer approved your change.' : 'The customer rejected your change.';
+    case 'CLAIM_RAISED': return 'A customer raised a warranty claim on one of your jobs.';
+    case 'CLAIM_RESPONDED': return p.action === 'ACCEPT' ? 'Your warranty claim was accepted.' : 'Your warranty claim was declined.';
+    case 'CLAIM_RESOLVED': return 'A warranty claim was resolved.';
+    default: return humanize(n.type) || 'You have a new notification.';
+  }
+};
+
+// Where tapping a notification should go.
+export const notificationLink = (n) => {
+  const p = n.payload || {};
+  if (p.claimId) return `/claim/${p.claimId}`;
+  if (p.jobId) return `/job/${p.jobId}`;
+  if (p.requestId) return `/request/${p.requestId}`;
+  return null;
+};

@@ -10,6 +10,8 @@ import {
 import Shell from '../components/Shell.jsx';
 import { Field, Select, Textarea } from '../components/Field.jsx';
 import { Ticket, TicketRow, Badge, SkeletonCards, EmptyState } from '../components/ui.jsx';
+import ChangePanel from '../components/ChangePanel.jsx';
+import ClaimPanel from '../components/ClaimPanel.jsx';
 
 const photoUrl = (p) => (typeof p === 'string' ? p : p?.url || p?.secureUrl || null);
 
@@ -109,18 +111,7 @@ export default function JobDetail() {
         </TicketRow>
       </Ticket>
 
-      {awaitingApproval && (
-        <Ticket noPerf className="bg-alert-bg border-alert">
-          <div className="text-alert font-semibold text-[13px]">
-            {isTech ? 'Waiting for the customer to decide on your proposed change' : 'Your technician has proposed a change'}
-          </div>
-          <div className="text-ink-mute text-[13px] mt-0.5">
-            {isTech
-              ? 'The job is paused until the customer approves or rejects the change.'
-              : 'The repair is paused until you approve or reject it. Deciding on changes is not available in this version of the app yet, so please contact your technician or support.'}
-          </div>
-        </Ticket>
-      )}
+      <ChangePanel job={job} isTech={isTech} reload={load} />
 
       {cancelled && (
         <Ticket noPerf className="bg-alert-bg border-alert">
@@ -235,6 +226,8 @@ export default function JobDetail() {
           <div className="text-ink-mute text-[13px] mt-0.5">Covered until {formatDate(job.warrantyEndsAt)}</div>
         </Ticket>
       )}
+
+      {!isTech && completed && <ClaimPanel job={job} />}
 
       {isTech && isOpen && (
         <form onSubmit={postNote} className="mt-5">

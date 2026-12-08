@@ -17,6 +17,9 @@ import Profile from './pages/Profile.jsx';
 import TechInbox from './pages/TechInbox.jsx';
 import TechRequestDetail from './pages/TechRequestDetail.jsx';
 import TechProfile from './pages/TechProfile.jsx';
+import Notifications from './pages/Notifications.jsx';
+import Claims from './pages/Claims.jsx';
+import ClaimDetail from './pages/ClaimDetail.jsx';
 
 const BOTH = ['CUSTOMER', 'TECHNICIAN'];
 
@@ -44,6 +47,9 @@ export default function App() {
       <Route path="/jobs" element={<ProtectedRoute roles={BOTH}><Jobs /></ProtectedRoute>} />
       <Route path="/job/:id" element={<ProtectedRoute roles={BOTH}><JobDetail /></ProtectedRoute>} />
       <Route path="/profile" element={<ProtectedRoute roles={BOTH}><Profile /></ProtectedRoute>} />
+      <Route path="/notifications" element={<ProtectedRoute roles={BOTH}><Notifications /></ProtectedRoute>} />
+      <Route path="/claims" element={<ProtectedRoute roles={BOTH}><Claims /></ProtectedRoute>} />
+      <Route path="/claim/:id" element={<ProtectedRoute roles={BOTH}><ClaimDetail /></ProtectedRoute>} />
 
       <Route path="*" element={<Navigate to="/" replace />} />
     </Routes>

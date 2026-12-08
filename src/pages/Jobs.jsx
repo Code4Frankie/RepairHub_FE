@@ -22,6 +22,7 @@ export default function Jobs() {
       <div className="flex gap-2 flex-wrap mb-3.5">
         {isTech ? <Link to="/tech"><Chip>📥 Inbox</Chip></Link> : <Link to="/requests"><Chip>📋 Repair requests</Chip></Link>}
         <Link to="/jobs"><Chip selected>🧾 Jobs</Chip></Link>
+        <Link to="/claims"><Chip>🛡️ Claims</Chip></Link>
       </div>
 
       {!list && !error && <SkeletonCards n={3} />}

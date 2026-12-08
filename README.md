@@ -32,6 +32,12 @@ On Vercel, set `VITE_API_BASE_URL` to that, then redeploy. The site's address mu
 | Technician request, send quote | `/tech/request/:id` | `GET /technicians/requests/:id`, `POST /requests/:id/quotes`, `GET /requests/:id/quotes`, `POST /quotes/:id/withdraw` |
 | Technician job actions | `/job/:id` | `POST /jobs/:id/status`, `POST /jobs/:id/updates`, `POST /jobs/:id/complete`, `POST /jobs/:id/cancel` |
 
+| Change requests | `/job/:id` | `GET/POST /jobs/:id/changes`, `POST /jobs/:id/changes/:changeId/decision` |
+| Notifications | `/notifications` | `GET /notifications`, `POST /notifications/:id/read`, `POST /notifications/read-all` |
+| Warranty claims | `/claims`, `/claim/:id`, raise from `/job/:id` | `POST /jobs/:id/claims`, `GET /claims`, `GET /claims/:id`, `POST /claims/:id/respond`, `POST /claims/:id/resolve` |
+| Forgot / reset password | `/forgot-password`, `/reset-password` | `POST /auth/password-reset/request`, `POST /auth/password-reset/confirm` |
+| Technician profile | `/tech/profile` | `GET/POST/PATCH /technicians/profile` |
+
 Customers and technicians sign in on the same login screen and land on their own home. New sign-ups are
 customers. Technician accounts must be created and approved first (the seeded demo technicians are already
 approved, for example `phones-tablets-tech1@repairhub.test`).

@@ -3,6 +3,7 @@ import { Link, useLocation } from 'react-router-dom';
 import { api } from '../lib/api.js';
 import { useAuth } from '../lib/AuthContext.jsx';
 import { iconForCategory } from '../lib/format.js';
+import useUnread from '../lib/useUnread.js';
 import Shell from '../components/Shell.jsx';
 import { Ticket, SectionTitle, SkeletonCards, EmptyState } from '../components/ui.jsx';
 
@@ -14,6 +15,7 @@ const STEPS = [
 
 export default function Home() {
   const { user } = useAuth();
+  const unread = useUnread();
   const location = useLocation();
   const [categories, setCategories] = useState(null);
   const [catError, setCatError] = useState('');
@@ -23,7 +25,7 @@ export default function Home() {
   }, []);
 
   return (
-    <Shell title="RepairHub" activePath={location.pathname}>
+    <Shell title="RepairHub" activePath={location.pathname} actionIcon="🔔" actionHref="/notifications" showDot={unread > 0}>
       <p className="text-ink-mute text-[13px] mb-0.5">Hi, {user?.fullName?.split(' ')[0]} 👋</p>
       <h2 className="font-display text-[20px] text-ink font-semibold mb-4">What needs fixing today?</h2>
 
