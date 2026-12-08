@@ -1,4 +1,4 @@
-import React, { createContext, useContext, useState, useCallback, useEffect, useMemo } from 'react';
+import React, { createContext, useContext, useState, useCallback, useMemo } from 'react';
 import { Navigate, useLocation } from 'react-router-dom';
 import { setToken, clearToken, getToken } from './api.js';
 
@@ -45,28 +45,21 @@ export function AuthProvider({ children }) {
 
 export const useAuth = () => useContext(AuthContext);
 
+// Where each role lands after signing in.
+export const homeFor = (role) => (role === 'TECHNICIAN' ? '/tech' : '/home');
+
 // Wrap any route element: <ProtectedRoute><Home /></ProtectedRoute>
-// Redirects to /login (preserving the originally requested path) if not signed in.
-//
-// This build is the customer flow only, so a logged-in non-customer account (admin,
-// technician) can't just be redirected to /login — Login.jsx itself redirects anyone
-// already logged in straight back to /home, which would bounce forever between the
-// two routes. So here we actively log the mismatched session out first (via effect,
-// since that's a side effect and unsafe to run during render), then redirect once
-// isLoggedIn has actually gone false.
-export function ProtectedRoute({ children }) {
-  const { isLoggedIn, user, logout } = useAuth();
+// Pass roles={['CUSTOMER', 'TECHNICIAN']} for screens both roles use. Default: customers only.
+// Not signed in -> /login (remembering the page). Signed in with the wrong role -> that role's home.
+export function ProtectedRoute({ children, roles = ['CUSTOMER'] }) {
+  const { isLoggedIn, user } = useAuth();
   const location = useLocation();
-  const wrongRole = isLoggedIn && user?.role !== 'CUSTOMER';
-
-  useEffect(() => {
-    if (wrongRole) logout();
-  }, [wrongRole, logout]);
-
-  if (wrongRole) return null; // logging out this tick; next render takes the !isLoggedIn branch below
 
   if (!isLoggedIn) {
     return <Navigate to={`/login?next=${encodeURIComponent(location.pathname + location.search)}`} replace />;
+  }
+  if (!roles.includes(user?.role)) {
+    return <Navigate to={homeFor(user?.role)} replace />;
   }
   return children;
 }

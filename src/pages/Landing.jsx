@@ -1,6 +1,6 @@
 import React from 'react';
 import { Link, Navigate } from 'react-router-dom';
-import { useAuth } from '../lib/AuthContext.jsx';
+import { useAuth, homeFor } from '../lib/AuthContext.jsx';
 import { Ticket } from '../components/ui.jsx';
 
 const STEPS = [
@@ -19,8 +19,8 @@ const BENEFITS = [
 const CATEGORIES = ['Phones & tablets', 'Laptops & computers', 'Home appliances'];
 
 export default function Landing() {
-  const { isLoggedIn } = useAuth();
-  if (isLoggedIn) return <Navigate to="/home" replace />;
+  const { isLoggedIn, user } = useAuth();
+  if (isLoggedIn) return <Navigate to={homeFor(user?.role)} replace />;
 
   return (
     <div className="max-w-[480px] mx-auto min-h-screen bg-steel px-4 pb-10">

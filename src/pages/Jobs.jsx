@@ -1,12 +1,15 @@
 import React, { useEffect, useState } from 'react';
 import { Link, useLocation } from 'react-router-dom';
 import { api } from '../lib/api.js';
+import { useAuth } from '../lib/AuthContext.jsx';
 import { JOB_STATUS, formatDate, formatNaira, shortId } from '../lib/format.js';
 import Shell from '../components/Shell.jsx';
 import { Ticket, TicketRow, Badge, Chip, SkeletonCards, EmptyState } from '../components/ui.jsx';
 
 export default function Jobs() {
   const location = useLocation();
+  const { user } = useAuth();
+  const isTech = user?.role === 'TECHNICIAN';
   const [list, setList] = useState(null);
   const [error, setError] = useState('');
 
@@ -17,7 +20,7 @@ export default function Jobs() {
   return (
     <Shell title="My jobs" activePath={location.pathname}>
       <div className="flex gap-2 flex-wrap mb-3.5">
-        <Link to="/requests"><Chip>📋 Repair requests</Chip></Link>
+        {isTech ? <Link to="/tech"><Chip>📥 Inbox</Chip></Link> : <Link to="/requests"><Chip>📋 Repair requests</Chip></Link>}
         <Link to="/jobs"><Chip selected>🧾 Jobs</Chip></Link>
       </div>
 
@@ -40,8 +43,8 @@ export default function Jobs() {
             </Ticket>
           </Link>
         )) : (
-          <EmptyState icon="🧾" text="No jobs yet. Accept a quote to book one." action={
-            <Link to="/request-new" className="btn-primary btn-sm inline-flex">+ New request</Link>
+          <EmptyState icon="🧾" text={isTech ? 'No jobs yet. Jobs appear when a customer accepts your quote.' : 'No jobs yet. Accept a quote to book one.'} action={
+            isTech ? null : <Link to="/request-new" className="btn-primary btn-sm inline-flex">+ New request</Link>
           } />
         )
       )}

@@ -12,6 +12,10 @@ import RequestDetail from './pages/RequestDetail.jsx';
 import Jobs from './pages/Jobs.jsx';
 import JobDetail from './pages/JobDetail.jsx';
 import Profile from './pages/Profile.jsx';
+import TechInbox from './pages/TechInbox.jsx';
+import TechRequestDetail from './pages/TechRequestDetail.jsx';
+
+const BOTH = ['CUSTOMER', 'TECHNICIAN'];
 
 export default function App() {
   return (
@@ -26,10 +30,14 @@ export default function App() {
       <Route path="/requests" element={<ProtectedRoute><Requests /></ProtectedRoute>} />
       <Route path="/request/:id" element={<ProtectedRoute><RequestDetail /></ProtectedRoute>} />
 
-      <Route path="/jobs" element={<ProtectedRoute><Jobs /></ProtectedRoute>} />
-      <Route path="/job/:id" element={<ProtectedRoute><JobDetail /></ProtectedRoute>} />
+      {/* Technician screens */}
+      <Route path="/tech" element={<ProtectedRoute roles={['TECHNICIAN']}><TechInbox /></ProtectedRoute>} />
+      <Route path="/tech/request/:id" element={<ProtectedRoute roles={['TECHNICIAN']}><TechRequestDetail /></ProtectedRoute>} />
 
-      <Route path="/profile" element={<ProtectedRoute><Profile /></ProtectedRoute>} />
+      {/* Screens both roles use */}
+      <Route path="/jobs" element={<ProtectedRoute roles={BOTH}><Jobs /></ProtectedRoute>} />
+      <Route path="/job/:id" element={<ProtectedRoute roles={BOTH}><JobDetail /></ProtectedRoute>} />
+      <Route path="/profile" element={<ProtectedRoute roles={BOTH}><Profile /></ProtectedRoute>} />
 
       <Route path="*" element={<Navigate to="/" replace />} />
     </Routes>

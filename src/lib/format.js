@@ -47,6 +47,23 @@ export const JOB_PIPELINE = ['BOOKED', 'DIAGNOSED', 'PARTS_ORDERED', 'REPAIRING'
 // Job statuses a customer can still cancel from (backend: allowed until READY).
 export const CANCELLABLE_JOB = ['BOOKED', 'DIAGNOSED', 'PARTS_ORDERED', 'REPAIRING'];
 
+// Where a technician can move a job next (mirrors the backend's NEXT table).
+// AWAITING_APPROVAL belongs to change requests, COMPLETED to completion, CANCELLED to cancel.
+export const NEXT_STATUS = {
+  BOOKED: ['DIAGNOSED'],
+  DIAGNOSED: ['PARTS_ORDERED', 'REPAIRING'],
+  PARTS_ORDERED: ['REPAIRING'],
+  REPAIRING: ['READY'],
+};
+
+// Payment methods the technician can record when completing a job.
+export const PAYMENT_METHODS = [
+  { val: 'CASH', label: 'Cash' },
+  { val: 'TRANSFER', label: 'Bank transfer' },
+  { val: 'CARD', label: 'Card' },
+  { val: 'OTHER', label: 'Other' },
+];
+
 // How the device gets to the technician. The backend accepts at least DROP_OFF; add the other
 // values your database enum has (check migrations/001_enums_and_lookups.sql) to offer them.
 export const SERVICE_MODES = [{ val: 'DROP_OFF', label: 'I will drop it off' }];

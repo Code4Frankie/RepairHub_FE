@@ -1,9 +1,16 @@
 import React from 'react';
 import { Link, useNavigate } from 'react-router-dom';
+import { useAuth } from '../lib/AuthContext.jsx';
 
 const NAV_ITEMS = [
   { href: '/home', icon: '🏠', label: 'Home', match: ['/home', '/'] },
   { href: '/requests', icon: '📋', label: 'Requests', match: ['/requests', '/request'] },
+  { href: '/jobs', icon: '🧾', label: 'My Jobs', match: ['/jobs', '/job'] },
+  { href: '/profile', icon: '👤', label: 'Profile', match: ['/profile'] },
+];
+
+const TECH_NAV_ITEMS = [
+  { href: '/tech', icon: '📥', label: 'Inbox', match: ['/tech'] },
   { href: '/jobs', icon: '🧾', label: 'My Jobs', match: ['/jobs', '/job'] },
   { href: '/profile', icon: '👤', label: 'Profile', match: ['/profile'] },
 ];
@@ -35,9 +42,11 @@ export function TopBar({ title, back = false, actionIcon, onAction, actionHref, 
 }
 
 export function BottomNav({ active }) {
+  const { user } = useAuth();
+  const items = user?.role === 'TECHNICIAN' ? TECH_NAV_ITEMS : NAV_ITEMS;
   return (
-    <div className="sticky bottom-0 z-20 bg-paper border-t border-line grid grid-cols-4 max-w-[480px] mx-auto w-full">
-      {NAV_ITEMS.map((item) => {
+    <div className="sticky bottom-0 z-20 bg-paper border-t border-line grid max-w-[480px] mx-auto w-full" style={{ gridTemplateColumns: `repeat(${items.length}, minmax(0, 1fr))` }}>
+      {items.map((item) => {
         const isActive = item.match.some((m) => active === m || active.startsWith(m + '/') || (m !== '/' && active.startsWith(m)));
         return (
           <Link

@@ -1,11 +1,11 @@
 import React, { useState } from 'react';
 import { Link, Navigate, useSearchParams, useNavigate } from 'react-router-dom';
 import { api, ApiError } from '../lib/api.js';
-import { useAuth } from '../lib/AuthContext.jsx';
+import { useAuth, homeFor } from '../lib/AuthContext.jsx';
 import { Field, Input } from '../components/Field.jsx';
 
 export default function Login() {
-  const { isLoggedIn, login } = useAuth();
+  const { isLoggedIn, user, login } = useAuth();
   const [searchParams] = useSearchParams();
   const navigate = useNavigate();
   const [email, setEmail] = useState('');
@@ -13,7 +13,7 @@ export default function Login() {
   const [error, setError] = useState('');
   const [loading, setLoading] = useState(false);
 
-  if (isLoggedIn) return <Navigate to="/home" replace />;
+  if (isLoggedIn) return <Navigate to={homeFor(user?.role)} replace />;
 
   async function handleSubmit(e) {
     e.preventDefault();
@@ -21,12 +21,12 @@ export default function Login() {
     setLoading(true);
     try {
       const { data } = await api.post('/auth/login', { email: email.trim(), password });
-      if (data.user.role !== 'CUSTOMER') {
-        setError('This app is for customers. Please use the technician app to sign in.');
+      if (!['CUSTOMER', 'TECHNICIAN'].includes(data.user.role)) {
+        setError('This account type cannot use this app.');
         return;
       }
       login(data.accessToken, data.user);
-      navigate(searchParams.get('next') || '/home');
+      navigate(searchParams.get('next') || homeFor(data.user.role));
     } catch (err) {
       setError(err instanceof ApiError ? err.message : 'Login failed');
     } finally {

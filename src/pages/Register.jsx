@@ -41,7 +41,7 @@ export default function Register() {
     try {
       const { data } = await api.post('/auth/register', payload);
       login(data.accessToken, data.user);
-      navigate('/home');
+      navigate('/home'); // new sign-ups are customers
     } catch (err) {
       if (err instanceof ApiError && err.errors) {
         const map = {};
