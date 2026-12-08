@@ -2,7 +2,7 @@ import React, { useState } from 'react';
 import { Link, Navigate, useNavigate } from 'react-router-dom';
 import { api, ApiError } from '../lib/api.js';
 import { useAuth } from '../lib/AuthContext.jsx';
-import { Field, Input } from '../components/Field.jsx';
+import { Field, Input, PasswordInput } from '../components/Field.jsx';
 
 // The API expects international format, e.g. +2348012345678. Accept 0803... and 234803... too.
 function toE164(raw) {
@@ -75,7 +75,7 @@ export default function Register() {
           <Input id="phone" required placeholder="0803 123 4567" value={form.phone} onChange={set('phone')} />
         </Field>
         <Field label="Password" htmlFor="password" error={fieldErrors.password}>
-          <Input id="password" type="password" required minLength={8} autoComplete="new-password"
+          <PasswordInput id="password" required minLength={8} autoComplete="new-password"
             placeholder="At least 8 characters" value={form.password} onChange={set('password')} />
         </Field>
         {error && <div className="field-error mb-2.5">{error}</div>}

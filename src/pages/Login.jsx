@@ -2,7 +2,7 @@ import React, { useState } from 'react';
 import { Link, Navigate, useSearchParams, useNavigate } from 'react-router-dom';
 import { api, ApiError } from '../lib/api.js';
 import { useAuth, homeFor } from '../lib/AuthContext.jsx';
-import { Field, Input } from '../components/Field.jsx';
+import { Field, Input, PasswordInput } from '../components/Field.jsx';
 
 export default function Login() {
   const { isLoggedIn, user, login } = useAuth();
@@ -48,9 +48,12 @@ export default function Login() {
             value={email} onChange={(e) => setEmail(e.target.value)} />
         </Field>
         <Field label="Password" htmlFor="password">
-          <Input id="password" type="password" required autoComplete="current-password" placeholder="••••••••"
+          <PasswordInput id="password" required autoComplete="current-password" placeholder="••••••••"
             value={password} onChange={(e) => setPassword(e.target.value)} />
         </Field>
+        <div className="text-right -mt-2 mb-3">
+          <Link to="/forgot-password" className="text-brand font-semibold text-[13px]">Forgot password?</Link>
+        </div>
         {error && <div className="field-error mb-2.5">{error}</div>}
         <button type="submit" className="btn-primary" disabled={loading}>
           {loading ? 'Logging in…' : 'Log in'}

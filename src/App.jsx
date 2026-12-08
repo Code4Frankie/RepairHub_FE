@@ -5,6 +5,8 @@ import { ProtectedRoute } from './lib/AuthContext.jsx';
 import Landing from './pages/Landing.jsx';
 import Login from './pages/Login.jsx';
 import Register from './pages/Register.jsx';
+import ForgotPassword from './pages/ForgotPassword.jsx';
+import ResetPassword from './pages/ResetPassword.jsx';
 import Home from './pages/Home.jsx';
 import RequestNew from './pages/RequestNew.jsx';
 import Requests from './pages/Requests.jsx';
@@ -23,6 +25,8 @@ export default function App() {
       <Route path="/" element={<Landing />} />
       <Route path="/login" element={<Login />} />
       <Route path="/register" element={<Register />} />
+      <Route path="/forgot-password" element={<ForgotPassword />} />
+      <Route path="/reset-password" element={<ResetPassword />} />
 
       <Route path="/home" element={<ProtectedRoute><Home /></ProtectedRoute>} />
 
