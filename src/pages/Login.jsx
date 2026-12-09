@@ -45,7 +45,7 @@ export default function Login() {
 
       <form onSubmit={handleSubmit}>
         <Field label="Email" htmlFor="email">
-          <Input id="email" type="email" required autoComplete="email" placeholder="you@example.com"
+          <Input id="email" type="email" required autoComplete="email" placeholder="info@frankiecode.org"
             value={email} onChange={(e) => setEmail(e.target.value)} />
         </Field>
         <Field label="Password" htmlFor="password">

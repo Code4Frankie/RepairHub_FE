@@ -43,7 +43,7 @@ export default function ForgotPassword() {
       ) : (
         <form onSubmit={handleSubmit}>
           <Field label="Email" htmlFor="email">
-            <Input id="email" type="email" required autoComplete="email" placeholder="you@example.com"
+            <Input id="email" type="email" required autoComplete="email" placeholder="info@frankiecode.org"
               value={email} onChange={(e) => setEmail(e.target.value)} />
           </Field>
           {error && <div className="field-error mb-2.5">{error}</div>}

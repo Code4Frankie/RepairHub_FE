@@ -83,11 +83,11 @@ export default function Register() {
 
       <form onSubmit={handleSubmit}>
         <Field label="Full name" htmlFor="fullName" error={fieldErrors.fullName}>
-          <Input id="fullName" required minLength={2} maxLength={100} placeholder="Chidinma Okonkwo"
+          <Input id="fullName" required minLength={2} maxLength={100} placeholder="Frankiecode Shagba"
             value={form.fullName} onChange={set('fullName')} />
         </Field>
         <Field label="Email" htmlFor="email" error={fieldErrors.email}>
-          <Input id="email" type="email" required autoComplete="email" placeholder="you@example.com"
+          <Input id="email" type="email" required autoComplete="email" placeholder="info@frankiecode.org"
             value={form.email} onChange={set('email')} />
         </Field>
         <Field label="Phone number" htmlFor="phone" hint="Nigerian mobile number, e.g. 0803..., 0703..., or +234803..." error={fieldErrors.phone}>
