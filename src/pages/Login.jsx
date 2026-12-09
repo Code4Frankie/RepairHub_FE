@@ -1,3 +1,4 @@
+import { LogoMark } from '../components/Logo.jsx';
 import React, { useState } from 'react';
 import { Link, Navigate, useSearchParams, useNavigate } from 'react-router-dom';
 import { api, ApiError } from '../lib/api.js';
@@ -36,8 +37,8 @@ export default function Login() {
 
   return (
     <div className="max-w-[480px] mx-auto min-h-screen px-4 pt-2">
-      <div className="text-center py-7 pb-2">
-        <img src="/logo-320.png" alt="RepairHub logo" className="w-[84px] h-[84px] object-contain mx-auto mb-3.5" />
+      <div className="py-7 pb-2">
+        <LogoMark size={64} className="mb-4" />
         <h1 className="font-display text-ink text-[22px] font-semibold mb-1">Welcome back</h1>
         <p className="text-ink-mute text-[13px]">Log in to track your repairs</p>
       </div>

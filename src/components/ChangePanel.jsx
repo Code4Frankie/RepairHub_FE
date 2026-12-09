@@ -161,7 +161,7 @@ export default function ChangePanel({ job, isTech, reload }) {
 
               <div className="text-sm font-semibold text-ink mb-2">Parts <span className="text-ink-mute font-normal">(optional)</span></div>
               {lines.map((l, i) => (
-                <div key={i} className="border border-line rounded-[7px] p-2.5 mb-2">
+                <div key={i} className="border border-line rounded-xl p-2.5 mb-2">
                   <Field label="Part"><Input value={l.name} onChange={(e) => setLine(i, 'name', e.target.value)} placeholder="Motherboard" /></Field>
                   <div className="grid grid-cols-2 gap-2">
                     <Field label="Grade">

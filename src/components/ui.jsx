@@ -56,7 +56,7 @@ export function Stamp({ children = 'VERIFIED' }) {
 export function Avatar({ name, size = 42 }) {
   return (
     <div
-      className="rounded-full bg-brand text-white flex items-center justify-center font-bold flex-shrink-0"
+      className="rounded-full bg-amber text-white flex items-center justify-center font-medium flex-shrink-0"
       style={{ width: size, height: size, fontSize: size * 0.36 }}
     >
       {(name || '?')[0]?.toUpperCase()}

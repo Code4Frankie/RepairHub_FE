@@ -1,3 +1,4 @@
+import { LogoMark } from '../components/Logo.jsx';
 import React, { useState } from 'react';
 import { Link, Navigate, useNavigate, useSearchParams } from 'react-router-dom';
 import { api, ApiError } from '../lib/api.js';
@@ -60,8 +61,8 @@ export default function Register() {
 
   return (
     <div className="max-w-[480px] mx-auto min-h-screen px-4 pt-2">
-      <div className="text-center py-7 pb-2">
-        <img src="/logo-320.png" alt="RepairHub logo" className="w-[84px] h-[84px] object-contain mx-auto mb-3.5" />
+      <div className="py-7 pb-2">
+        <LogoMark size={64} className="mb-4" />
         <h1 className="font-display text-ink text-[22px] font-semibold mb-1">{isTech ? 'Join as a technician' : 'Create your account'}</h1>
         <p className="text-ink-mute text-[13px]">{isTech ? 'Get repair requests from customers near you' : 'Find a verified technician in minutes'}</p>
       </div>
@@ -73,7 +74,7 @@ export default function Register() {
             type="button"
             onClick={() => setRole(val)}
             aria-pressed={role === val}
-            className={`py-2 rounded-[7px] text-[13px] font-semibold ${role === val ? 'bg-paper text-brand shadow-sm' : 'text-ink-mute'}`}
+            className={`py-2 rounded-xl text-[13px] font-semibold ${role === val ? 'bg-paper text-brand shadow-sm' : 'text-ink-mute'}`}
           >
             {label}
           </button>

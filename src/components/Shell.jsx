@@ -1,76 +1,101 @@
 import React from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import { useAuth } from '../lib/AuthContext.jsx';
+import { LogoMark } from './Logo.jsx';
+
+const ICONS = {
+  home: <path d="M3 10.5 12 3l9 7.5V20a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z" />,
+  repairs: <path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z" />,
+  user: <><circle cx="12" cy="8" r="4" /><path d="M4 21c0-4.4 3.6-8 8-8s8 3.6 8 8z" /></>,
+  inbox: <><path d="M22 12h-6l-2 3h-4l-2-3H2" /><path d="M5.45 5.11 2 12v6a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-6l-3.45-6.89A2 2 0 0 0 16.76 4H7.24a2 2 0 0 0-1.79 1.11z" /></>,
+  jobs: <><rect x="5" y="4" width="14" height="17" rx="2" /><path d="M9 4h6v3H9zM9 12h6M9 16h6" /></>,
+  shield: <path d="M12 3 4 6v6c0 5 3.4 8.4 8 9 4.6-.6 8-4 8-9V6z" />,
+  check: <><circle cx="12" cy="12" r="9" /><path d="m8 12 3 3 5-6" /></>,
+  bell: <><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9" /><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0" /></>,
+};
+
+export function Icon({ name, size = 22 }) {
+  return (
+    <svg width={size} height={size} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+      {ICONS[name]}
+    </svg>
+  );
+}
 
 const NAV_ITEMS = [
-  { href: '/home', icon: '🏠', label: 'Home', match: ['/home', '/'] },
-  { href: '/requests', icon: '📋', label: 'Requests', match: ['/requests', '/request'] },
-  { href: '/jobs', icon: '🧾', label: 'My Jobs', match: ['/jobs', '/job'] },
-  { href: '/profile', icon: '👤', label: 'Profile', match: ['/profile'] },
+  { href: '/home', icon: 'home', label: 'Dashboard', match: ['/home', '/'] },
+  { href: '/requests', icon: 'repairs', label: 'Repairs', match: ['/requests', '/request', '/jobs', '/job', '/claims', '/claim'] },
+  { href: '/profile', icon: 'user', label: 'Profile', match: ['/profile'] },
 ];
 
 const ADMIN_NAV_ITEMS = [
-  { href: '/admin', icon: '✅', label: 'Approvals', match: ['/admin/technician', '/admin'] },
-  { href: '/admin/claims', icon: '🛡️', label: 'Claims', match: ['/admin/claims', '/claim'] },
-  { href: '/admin/jobs', icon: '🧾', label: 'Jobs', match: ['/admin/jobs', '/admin/job'] },
-  { href: '/profile', icon: '👤', label: 'Profile', match: ['/profile'] },
+  { href: '/admin', icon: 'check', label: 'Approvals', match: ['/admin/technician', '/admin'] },
+  { href: '/admin/claims', icon: 'shield', label: 'Claims', match: ['/admin/claims', '/claim'] },
+  { href: '/admin/jobs', icon: 'jobs', label: 'Jobs', match: ['/admin/jobs', '/admin/job'] },
+  { href: '/profile', icon: 'user', label: 'Profile', match: ['/profile'] },
 ];
 
 const TECH_NAV_ITEMS = [
-  { href: '/tech', icon: '📥', label: 'Inbox', match: ['/tech'] },
-  { href: '/jobs', icon: '🧾', label: 'My Jobs', match: ['/jobs', '/job'] },
-  { href: '/profile', icon: '👤', label: 'Profile', match: ['/profile'] },
+  { href: '/tech', icon: 'inbox', label: 'Inbox', match: ['/tech'] },
+  { href: '/jobs', icon: 'repairs', label: 'My jobs', match: ['/jobs', '/job', '/claims', '/claim'] },
+  { href: '/profile', icon: 'user', label: 'Profile', match: ['/profile'] },
 ];
 
 export function TopBar({ title, back = false, actionIcon, onAction, actionHref, showDot = false }) {
   const navigate = useNavigate();
+  const hasAction = Boolean(actionIcon);
   return (
-    <div className="sticky top-0 z-20 bg-brand text-white px-4 py-3.5 flex items-center gap-2.5 min-h-[56px]">
+    <div className="sticky top-0 z-20 bg-steel text-ink px-4 py-3.5 flex items-center gap-3 min-h-[60px]">
       {back ? (
-        <button aria-label="Back" onClick={() => navigate(-1)} className="text-lg leading-none pr-1">←</button>
+        <button aria-label="Back" onClick={() => navigate(-1)} className="text-xl leading-none w-8 text-left">←</button>
       ) : (
-        <span className="w-[26px] h-[26px] rounded-md bg-white flex items-center justify-center flex-shrink-0">
-          <img src="/logo-96.png" alt="" className="w-[18px] h-[18px] object-contain" />
-        </span>
+        <LogoMark size={34} />
       )}
-      <h1 className="text-[16px] text-white flex-1 font-medium">{title}</h1>
-      {actionIcon && (
+      <h1 className={`text-[17px] text-ink flex-1 font-medium ${back ? 'text-center' : ''}`}>{title}</h1>
+      {back && !hasAction && <span className="w-8" />}
+      {hasAction && (
         <button
           aria-label="action"
-          className="relative text-lg"
+          className="relative w-10 h-10 rounded-full bg-white flex items-center justify-center shadow-sm text-ink"
           onClick={actionHref ? () => navigate(actionHref) : onAction}
         >
-          {actionIcon}
-          {showDot && <span className="absolute -top-0.5 -right-0.5 w-[7px] h-[7px] bg-amber rounded-full border-[1.5px] border-brand" />}
+          {actionIcon === '🔔' ? <Icon name="bell" size={20} /> : actionIcon}
+          {showDot && <span className="absolute top-2 right-2.5 w-2 h-2 bg-amber rounded-full border-2 border-white" />}
         </button>
       )}
     </div>
   );
 }
 
+function isActiveItem(item, active) {
+  if (item.href === '/admin') return active === '/admin' || active.startsWith('/admin/technician');
+  if (item.href === '/home') return active === '/home' || active === '/';
+  return item.match.some((m) => active === m || active.startsWith(m + '/') || (m !== '/' && active.startsWith(m)));
+}
+
 export function BottomNav({ active }) {
   const { user } = useAuth();
   const items = user?.role === 'TECHNICIAN' ? TECH_NAV_ITEMS : user?.role === 'ADMIN' ? ADMIN_NAV_ITEMS : NAV_ITEMS;
   return (
-    <div className="sticky bottom-0 z-20 bg-paper border-t border-line grid max-w-[480px] mx-auto w-full" style={{ gridTemplateColumns: `repeat(${items.length}, minmax(0, 1fr))` }}>
-      {items.map((item) => {
-        // '/admin' is a prefix of every admin path, so the Approvals tab only matches its own pages.
-        const isActive = item.href === '/admin'
-          ? active === '/admin' || active.startsWith('/admin/technician')
-          : item.match.some((m) => active === m || active.startsWith(m + '/') || (m !== '/' && active.startsWith(m)));
-        return (
-          <Link
-            key={item.href}
-            to={item.href}
-            className={`text-center py-2.5 pb-2.5 flex flex-col gap-0.5 items-center text-[11px] ${
-              isActive ? 'text-brand font-semibold' : 'text-ink-mute'
-            }`}
-          >
-            <span className="text-lg">{item.icon}</span>
-            <span>{item.label}</span>
-          </Link>
-        );
-      })}
+    <div className="sticky bottom-0 z-20 px-4 pb-4 pt-2 max-w-[480px] mx-auto w-full pointer-events-none">
+      <nav className="pointer-events-auto bg-white rounded-full border border-line shadow-lg flex items-center justify-around gap-1 p-2">
+        {items.map((item) => {
+          const on = isActiveItem(item, active);
+          return (
+            <Link
+              key={item.href}
+              to={item.href}
+              aria-label={item.label}
+              className={`flex items-center justify-center gap-2 rounded-full h-11 text-[13px] font-medium transition-all ${
+                on ? 'bg-brand text-white px-5' : 'text-ink px-3.5'
+              }`}
+            >
+              <Icon name={item.icon} />
+              {on && <span>{item.label}</span>}
+            </Link>
+          );
+        })}
+      </nav>
     </div>
   );
 }
@@ -83,7 +108,7 @@ export default function Shell({ title, back, showNav = true, activePath = '', ac
   return (
     <div className="max-w-[480px] mx-auto min-h-screen bg-steel flex flex-col relative">
       <TopBar title={title} back={back} actionIcon={actionIcon} onAction={onAction} actionHref={actionHref} showDot={showDot} />
-      <div className="flex-1 px-4 pt-4 pb-24">{children}</div>
+      <div className="flex-1 px-4 pt-2 pb-6">{children}</div>
       {showNav && <BottomNav active={activePath} />}
     </div>
   );

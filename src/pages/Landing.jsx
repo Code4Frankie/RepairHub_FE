@@ -2,6 +2,7 @@ import React from 'react';
 import { Link, Navigate } from 'react-router-dom';
 import { useAuth, homeFor } from '../lib/AuthContext.jsx';
 import { Ticket } from '../components/ui.jsx';
+import Logo from '../components/Logo.jsx';
 
 const STEPS = [
   ['1', 'Describe the problem', 'Tell us what is broken, the brand and model, and where you are.'],
@@ -25,29 +26,22 @@ export default function Landing() {
   return (
     <div className="max-w-[480px] mx-auto min-h-screen bg-steel px-4 pb-10">
       <header className="flex items-center gap-2.5 py-4">
-        <span className="w-[30px] h-[30px] rounded-md bg-white flex items-center justify-center">
-          <img src="/logo-96.png" alt="" className="w-[22px] h-[22px] object-contain" />
-        </span>
-        <span className="font-display text-ink text-[17px] font-semibold flex-1">RepairHub</span>
-        <Link to="/login" className="text-brand font-semibold text-[13px]">Log in</Link>
+        <Logo size={36} className="flex-1" />
+        <Link to="/login" className="text-brand font-medium text-[15px] underline underline-offset-4">Sign In</Link>
       </header>
 
-      <section className="pt-6 pb-7 text-center">
-        <img src="/logo-320.png" alt="RepairHub logo" className="w-[96px] h-[96px] object-contain mx-auto mb-4" />
-        <h1 className="font-display text-ink text-[26px] leading-tight font-semibold mb-3">
-          Get your devices and appliances fixed by verified technicians
+      <section className="pt-8 pb-8 text-center">
+        <h1 className="text-ink text-[28px] leading-tight font-bold mb-3">
+          Fast, reliable repairs at your doorstep.
         </h1>
-        <p className="text-ink-mute text-[15px] mb-5">
-          Post what needs repair, compare quotes from trusted technicians near you, and track the job until it is done.
+        <p className="text-ink-mute text-[15px] mb-7">
+          Book verified pros for your gadgets, electrical and electronics. Compare itemised quotes before you decide.
         </p>
         <div className="flex flex-col gap-2.5">
-          <Link to="/register" className="btn-primary">Create a free account</Link>
-          <Link to="/login" className="btn-outline">I already have an account</Link>
+          <Link to="/register" className="btn-primary">I need a repair</Link>
+          <Link to="/register?as=technician" className="btn-outline">Join as a technician</Link>
         </div>
-        <p className="text-ink-mute text-[13px] mt-4">
-          Are you a technician? <Link to="/register?as=technician" className="text-brand font-semibold">Join RepairHub</Link>
-        </p>
-        <div className="flex flex-wrap gap-2 justify-center mt-5">
+        <div className="flex flex-wrap gap-2 justify-center mt-6">
           {CATEGORIES.map((c) => (
             <span key={c} className="text-[12px] text-ink-mute border border-line rounded-full px-3 py-1 bg-paper">{c}</span>
           ))}
@@ -71,7 +65,7 @@ export default function Landing() {
         <h2 className="font-display text-ink text-[18px] font-semibold mb-3">Why RepairHub</h2>
         <div className="grid grid-cols-2 gap-2">
           {BENEFITS.map(([icon, title, text]) => (
-            <div key={title} className="border border-line rounded-[7px] bg-paper p-3">
+            <div key={title} className="border border-line rounded-2xl bg-paper p-3">
               <div className="text-lg mb-1">{icon}</div>
               <div className="font-semibold text-ink text-[13px]">{title}</div>
               <div className="text-ink-mute text-xs mt-0.5">{text}</div>
@@ -82,7 +76,7 @@ export default function Landing() {
 
       <section className="text-center">
         <h2 className="font-display text-ink text-[18px] font-semibold mb-2">Ready to get it fixed?</h2>
-        <Link to="/register" className="btn-primary">Get started</Link>
+        <Link to="/register" className="btn-primary">I need a repair</Link>
         <p className="text-ink-mute text-xs mt-6">© {new Date().getFullYear()} RepairHub</p>
       </section>
     </div>

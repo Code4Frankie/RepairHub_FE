@@ -1,3 +1,4 @@
+import { LogoMark } from '../components/Logo.jsx';
 import React, { useState } from 'react';
 import { Link, useNavigate, useSearchParams } from 'react-router-dom';
 import { api, ApiError } from '../lib/api.js';
@@ -42,14 +43,14 @@ export default function ResetPassword() {
 
   return (
     <div className="max-w-[480px] mx-auto min-h-screen px-4 pt-2">
-      <div className="text-center py-7 pb-2">
-        <img src="/logo-320.png" alt="RepairHub logo" className="w-[84px] h-[84px] object-contain mx-auto mb-3.5" />
+      <div className="py-7 pb-2">
+        <LogoMark size={64} className="mb-4" />
         <h1 className="font-display text-ink text-[22px] font-semibold mb-1">Choose a new password</h1>
         <p className="text-ink-mute text-[13px]">Use at least 8 characters.</p>
       </div>
 
       {!token ? (
-        <div className="border border-line rounded-[7px] bg-paper p-4 text-center">
+        <div className="border border-line rounded-xl bg-paper p-4 text-center">
           <div className="font-semibold text-ink text-sm mb-1">This reset link is not valid</div>
           <p className="text-ink-mute text-[13px] mb-3">Open the link from your email again, or ask for a new one.</p>
           <Link to="/forgot-password" className="btn-primary btn-sm inline-flex">Request a new link</Link>
