@@ -10,6 +10,7 @@ const ICONS = {
   inbox: <><path d="M22 12h-6l-2 3h-4l-2-3H2" /><path d="M5.45 5.11 2 12v6a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-6l-3.45-6.89A2 2 0 0 0 16.76 4H7.24a2 2 0 0 0-1.79 1.11z" /></>,
   jobs: <><rect x="5" y="4" width="14" height="17" rx="2" /><path d="M9 4h6v3H9zM9 12h6M9 16h6" /></>,
   shield: <path d="M12 3 4 6v6c0 5 3.4 8.4 8 9 4.6-.6 8-4 8-9V6z" />,
+  users: <><circle cx="9" cy="8" r="3.5" /><path d="M2.5 20c0-3.6 2.9-6 6.5-6s6.5 2.4 6.5 6z" /><path d="M16 4.6a3.5 3.5 0 0 1 0 6.8M18 14.3c2 .6 3.5 2.4 3.5 5.7" /></>,
   check: <><circle cx="12" cy="12" r="9" /><path d="m8 12 3 3 5-6" /></>,
   bell: <><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9" /><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0" /></>,
 };
@@ -32,6 +33,7 @@ const ADMIN_NAV_ITEMS = [
   { href: '/admin', icon: 'check', label: 'Approvals', match: ['/admin/technician', '/admin'] },
   { href: '/admin/claims', icon: 'shield', label: 'Claims', match: ['/admin/claims', '/claim'] },
   { href: '/admin/jobs', icon: 'jobs', label: 'Jobs', match: ['/admin/jobs', '/admin/job'] },
+  { href: '/admin/users', icon: 'users', label: 'Users', match: ['/admin/users'] },
   { href: '/profile', icon: 'user', label: 'Profile', match: ['/profile'] },
 ];
 

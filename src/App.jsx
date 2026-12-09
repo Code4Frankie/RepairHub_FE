@@ -24,6 +24,7 @@ import AdminVerifications from './pages/AdminVerifications.jsx';
 import AdminTechnician from './pages/AdminTechnician.jsx';
 import AdminClaims from './pages/AdminClaims.jsx';
 import AdminJobs from './pages/AdminJobs.jsx';
+import AdminUsers from './pages/AdminUsers.jsx';
 import AdminJobDetail from './pages/AdminJobDetail.jsx';
 
 const BOTH = ['CUSTOMER', 'TECHNICIAN'];
@@ -53,6 +54,7 @@ export default function App() {
       <Route path="/admin" element={<ProtectedRoute roles={['ADMIN']}><AdminVerifications /></ProtectedRoute>} />
       <Route path="/admin/technician/:id" element={<ProtectedRoute roles={['ADMIN']}><AdminTechnician /></ProtectedRoute>} />
       <Route path="/admin/claims" element={<ProtectedRoute roles={['ADMIN']}><AdminClaims /></ProtectedRoute>} />
+      <Route path="/admin/users" element={<ProtectedRoute roles={['ADMIN']}><AdminUsers /></ProtectedRoute>} />
       <Route path="/admin/jobs" element={<ProtectedRoute roles={['ADMIN']}><AdminJobs /></ProtectedRoute>} />
       <Route path="/admin/job/:id" element={<ProtectedRoute roles={['ADMIN']}><AdminJobDetail /></ProtectedRoute>} />
 
