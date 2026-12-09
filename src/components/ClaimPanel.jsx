@@ -3,6 +3,7 @@ import { Link, useNavigate } from 'react-router-dom';
 import { api, ApiError } from '../lib/api.js';
 import { useToast } from '../lib/ToastContext.jsx';
 import { Field, Textarea } from './Field.jsx';
+import PhotoPicker from './PhotoPicker.jsx';
 import { Ticket } from './ui.jsx';
 
 // Customer: report a problem on a completed job while the warranty is running.
@@ -13,6 +14,7 @@ export default function ClaimPanel({ job }) {
   const [description, setDescription] = useState('');
   const [error, setError] = useState('');
   const [busy, setBusy] = useState(false);
+  const [photos, setPhotos] = useState([]);
 
   const inWarranty = job.warrantyEndsAt && new Date(job.warrantyEndsAt) > new Date();
 
@@ -25,7 +27,7 @@ export default function ClaimPanel({ job }) {
     setError('');
     setBusy(true);
     try {
-      const { data } = await api.post(`/jobs/${job.id}/claims`, { description: description.trim() });
+      const { data } = await api.post(`/jobs/${job.id}/claims`, { description: description.trim(), ...(photos.length ? { mediaIds: photos.map((p) => p.id) } : {}) });
       toast('Claim sent to your technician', 'success');
       navigate(`/claim/${data.claim.id}`);
     } catch (err) {
@@ -47,6 +49,7 @@ export default function ClaimPanel({ job }) {
           <Field label="What is the problem?" hint="At least 10 characters. Say what is not working and when it started.">
             <Textarea required minLength={10} maxLength={2000} value={description} onChange={(e) => setDescription(e.target.value)} />
           </Field>
+          <PhotoPicker photos={photos} onChange={setPhotos} label="Photos of the problem" />
           {error && <div className="field-error mb-2.5">{error}</div>}
           <div className="flex gap-2">
             <button type="submit" className="btn-primary btn-sm" disabled={busy || description.trim().length < 10}>{busy ? 'Sending…' : 'Send claim'}</button>

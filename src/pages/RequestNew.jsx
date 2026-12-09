@@ -4,6 +4,7 @@ import { api, ApiError } from '../lib/api.js';
 import { useToast } from '../lib/ToastContext.jsx';
 import { SERVICE_MODES } from '../lib/format.js';
 import Shell from '../components/Shell.jsx';
+import PhotoPicker from '../components/PhotoPicker.jsx';
 import { Field, Input, Select, Textarea } from '../components/Field.jsx';
 
 export default function RequestNew() {
@@ -26,6 +27,7 @@ export default function RequestNew() {
   const [fieldErrors, setFieldErrors] = useState({});
   const [formError, setFormError] = useState('');
   const [loading, setLoading] = useState(false);
+  const [photos, setPhotos] = useState([]);
 
   useEffect(() => {
     api.get('/categories').then(({ data }) => setCategories(data.items)).catch(toastError);
@@ -49,6 +51,7 @@ export default function RequestNew() {
       description: form.description.trim(),
       serviceMode: form.serviceMode,
     };
+    if (photos.length) body.mediaIds = photos.map((p) => p.id);
     if (form.preferredTime) body.preferredTime = new Date(form.preferredTime).toISOString();
 
     try {
@@ -111,6 +114,8 @@ export default function RequestNew() {
         <Field label={<>Preferred time <span className="text-ink-mute font-normal">(optional)</span></>} htmlFor="when" error={fieldErrors.preferredTime}>
           <Input id="when" type="datetime-local" value={form.preferredTime} onChange={set('preferredTime')} />
         </Field>
+
+        <PhotoPicker photos={photos} onChange={setPhotos} label="Photos of the problem" />
 
         {formError && <div className="field-error mb-2.5">{formError}</div>}
         <button type="submit" className="btn-primary" disabled={loading}>

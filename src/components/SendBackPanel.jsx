@@ -3,6 +3,7 @@ import { api } from '../lib/api.js';
 import { useToast } from '../lib/ToastContext.jsx';
 import { Field, Textarea } from './Field.jsx';
 import { Ticket } from './ui.jsx';
+import PhotoPicker from './PhotoPicker.jsx';
 
 // Customer: the job is READY but the repair is not right. Allowed once per job.
 export default function SendBackPanel({ job, reload }) {
@@ -10,6 +11,7 @@ export default function SendBackPanel({ job, reload }) {
   const [open, setOpen] = useState(false);
   const [reason, setReason] = useState('');
   const [busy, setBusy] = useState(false);
+  const [photos, setPhotos] = useState([]);
 
   if (job.status !== 'READY') return null;
 
@@ -26,10 +28,11 @@ export default function SendBackPanel({ job, reload }) {
     if (!confirm('Send this repair back to your technician? You can only do this once.')) return;
     setBusy(true);
     try {
-      await api.post(`/jobs/${job.id}/send-back`, { reason: reason.trim() });
+      await api.post(`/jobs/${job.id}/send-back`, { reason: reason.trim(), ...(photos.length ? { mediaIds: photos.map((p) => p.id) } : {}) });
       toast('Sent back to your technician', 'success');
       setOpen(false);
       setReason('');
+      setPhotos([]);
       reload();
     } catch (err) {
       toastError(err);
@@ -49,6 +52,7 @@ export default function SendBackPanel({ job, reload }) {
           <Field label="What is still wrong?" hint="Required. Your technician will read this.">
             <Textarea required maxLength={1000} value={reason} onChange={(e) => setReason(e.target.value)} />
           </Field>
+          <PhotoPicker photos={photos} onChange={setPhotos} label="Photos of what is wrong" />
           <div className="flex gap-2">
             <button type="submit" className="btn-primary btn-sm" disabled={busy || !reason.trim()}>{busy ? 'Sending…' : 'Send back'}</button>
             <button type="button" className="btn-outline btn-sm" onClick={() => setOpen(false)}>Back</button>

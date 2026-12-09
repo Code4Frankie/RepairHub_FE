@@ -13,6 +13,7 @@ import { Ticket, TicketRow, Badge, SkeletonCards, EmptyState } from '../componen
 import ChangePanel from '../components/ChangePanel.jsx';
 import ClaimPanel from '../components/ClaimPanel.jsx';
 import SendBackPanel from '../components/SendBackPanel.jsx';
+import PhotoPicker from '../components/PhotoPicker.jsx';
 
 const photoUrl = (p) => (typeof p === 'string' ? p : p?.url || p?.secureUrl || null);
 
@@ -30,6 +31,7 @@ export default function JobDetail() {
   const [cancelling, setCancelling] = useState(false);
   const [reason, setReason] = useState('');
   const [note, setNote] = useState('');
+  const [notePhotos, setNotePhotos] = useState([]);
   const [completing, setCompleting] = useState(false);
   const [payMethod, setPayMethod] = useState(PAYMENT_METHODS[0].val);
   const [doneNote, setDoneNote] = useState('');
@@ -59,7 +61,7 @@ export default function JobDetail() {
 
   function postNote(e) {
     e.preventDefault();
-    run(() => api.post(`/jobs/${id}/updates`, { note: note.trim() }), 'Update posted', () => setNote(''));
+    run(() => api.post(`/jobs/${id}/updates`, { note: note.trim(), ...(notePhotos.length ? { mediaIds: notePhotos.map((p) => p.id) } : {}) }), 'Update posted', () => { setNote(''); setNotePhotos([]); });
   }
 
   function submitCancel(e) {
@@ -236,6 +238,7 @@ export default function JobDetail() {
           <Field label="Post an update to the customer" hint="For example: screen replaced, testing the battery.">
             <Textarea required maxLength={1000} value={note} onChange={(e) => setNote(e.target.value)} />
           </Field>
+          <PhotoPicker photos={notePhotos} onChange={setNotePhotos} label="Photos" />
           <button type="submit" className="btn-outline btn-sm" disabled={busy || !note.trim()}>Post update</button>
         </form>
       )}
