@@ -35,14 +35,16 @@ export async function request(path, opts = {}) {
   const headers = {};
   const token = getToken();
   if (token) headers.Authorization = `Bearer ${token}`;
-  if (body !== undefined) headers['Content-Type'] = 'application/json';
+  const isForm = typeof FormData !== 'undefined' && body instanceof FormData;
+  // For FormData the browser sets the multipart Content-Type (with boundary) itself.
+  if (body !== undefined && !isForm) headers['Content-Type'] = 'application/json';
 
   let res;
   try {
     res = await fetch(url, {
       method,
       headers,
-      body: body !== undefined ? JSON.stringify(body) : undefined,
+      body: body === undefined ? undefined : isForm ? body : JSON.stringify(body),
     });
   } catch {
     throw new ApiError(
@@ -76,5 +78,6 @@ export const api = {
   get: (path, query) => request(path, { method: 'GET', query }),
   post: (path, body = {}) => request(path, { method: 'POST', body }),
   patch: (path, body = {}) => request(path, { method: 'PATCH', body }),
+  upload: (path, formData) => request(path, { method: 'POST', body: formData }),
   delete: (path) => request(path, { method: 'DELETE' }),
 };

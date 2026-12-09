@@ -3,13 +3,14 @@ import { Link, useLocation } from 'react-router-dom';
 import { api, ApiError } from '../lib/api.js';
 import { useToast } from '../lib/ToastContext.jsx';
 import Shell from '../components/Shell.jsx';
+import VerificationDocuments from '../components/VerificationDocuments.jsx';
 import { Field, Input } from '../components/Field.jsx';
 import { Ticket, Chip, SectionTitle, SkeletonCards, EmptyState } from '../components/ui.jsx';
 
 const STATUS_INFO = {
   PENDING: { icon: '⏳', title: 'Waiting for approval', text: 'An admin is reviewing your profile. You can start quoting on requests as soon as you are approved.', cls: '' },
   APPROVED: { icon: '✅', title: 'You are verified', text: 'You can see matching requests and send quotes.', cls: '' },
-  REJECTED: { icon: '⚠️', title: 'Your profile was not approved', text: 'Update your details below and contact support to be reviewed again.', cls: 'bg-alert-bg border-alert' },
+  REJECTED: { icon: '⚠️', title: 'Your profile was not approved', text: 'Upload a new document below and your profile goes back for review.', cls: 'bg-alert-bg border-alert' },
 };
 
 // The profile may list categories and areas as ids or as { id, name } objects.
@@ -112,6 +113,10 @@ export default function TechProfile() {
             <p className="text-ink-mute text-[13px] mb-3.5">
               Tell customers what you repair and where you work. An admin will review your profile before you can send quotes.
             </p>
+          )}
+
+          {profile && profile.verificationStatus !== 'APPROVED' && (
+            <VerificationDocuments profile={profile} onProfile={setProfile} />
           )}
 
           <form onSubmit={save}>
