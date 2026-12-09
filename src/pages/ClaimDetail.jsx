@@ -127,7 +127,10 @@ export default function ClaimDetail() {
       )}
 
       {/* Admin decision: shown while the claim is unresolved */}
-      {isAdmin && claim.status !== 'RESOLVED' && (
+      {isAdmin && claim.status !== 'RESOLVED' && !claim.escalated && (
+        <Ticket noPerf><div className="text-ink-mute text-[13px]">Not ready for review yet. An admin can decide once the technician declines it or 24 hours pass without an answer.</div></Ticket>
+      )}
+      {isAdmin && claim.status !== 'RESOLVED' && claim.escalated && (
         <form className="mt-3" onSubmit={(e) => { e.preventDefault(); act(`/admin/claims/${id}/resolve`, { outcome, reason: adminReason.trim() }, 'Claim resolved'); }}>
           <Field label="Decision">
             <div className="flex gap-2">
