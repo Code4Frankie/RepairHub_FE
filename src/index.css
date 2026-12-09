@@ -21,7 +21,7 @@ body { @apply bg-steel text-ink-soft font-sans antialiased; }
 
   .btn { @apply inline-flex items-center justify-center gap-1.5 font-medium text-[15px] rounded-2xl px-4 py-3.5 w-full transition active:translate-y-px; }
   .btn-primary { @apply btn bg-brand text-white active:bg-brand-dark disabled:bg-ink-mute disabled:cursor-not-allowed; }
-  .btn-amber { @apply btn bg-amber text-white; }
+  .btn-amber { @apply btn bg-brand text-white active:bg-brand-dark; }
   .btn-outline { @apply btn bg-white text-ink border border-brand; }
   .btn-ghost { @apply inline-flex items-center justify-center gap-1.5 text-sm text-ink-mute bg-transparent px-2 py-2; }
   .btn-sm { @apply w-auto px-3.5 py-2 text-[13px] rounded-xl; }

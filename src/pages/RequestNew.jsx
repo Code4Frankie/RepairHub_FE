@@ -57,7 +57,7 @@ export default function RequestNew() {
     try {
       const { data } = await api.post('/requests', body);
       toast('Repair request submitted', 'success');
-      navigate(`/request/${data.request.id}`);
+      navigate(`/request-sent/${data.request.id}`, { replace: true });
     } catch (err) {
       if (err instanceof ApiError && err.errors) {
         const map = {};

@@ -25,6 +25,7 @@ import AdminTechnician from './pages/AdminTechnician.jsx';
 import AdminClaims from './pages/AdminClaims.jsx';
 import AdminJobs from './pages/AdminJobs.jsx';
 import AdminUsers from './pages/AdminUsers.jsx';
+import RequestSent from './pages/RequestSent.jsx';
 import AdminJobDetail from './pages/AdminJobDetail.jsx';
 
 const BOTH = ['CUSTOMER', 'TECHNICIAN'];
@@ -49,6 +50,8 @@ export default function App() {
       <Route path="/tech" element={<ProtectedRoute roles={['TECHNICIAN']}><TechInbox /></ProtectedRoute>} />
       <Route path="/tech/profile" element={<ProtectedRoute roles={['TECHNICIAN']}><TechProfile /></ProtectedRoute>} />
       <Route path="/tech/request/:id" element={<ProtectedRoute roles={['TECHNICIAN']}><TechRequestDetail /></ProtectedRoute>} />
+
+      <Route path="/request-sent/:id" element={<ProtectedRoute><RequestSent /></ProtectedRoute>} />
 
       {/* Admin screens */}
       <Route path="/admin" element={<ProtectedRoute roles={['ADMIN']}><AdminVerifications /></ProtectedRoute>} />

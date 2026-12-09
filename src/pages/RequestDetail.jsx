@@ -130,8 +130,11 @@ export default function RequestDetail() {
                 quotes.length ? quotes.map((q) => (
                   <Ticket key={q.id}>
                     <TicketRow>
-                      <span className="font-mono font-bold text-ink text-base">{formatNaira(q.total)}</span>
-                      <span className="text-ink-mute text-[13px]">{quoterName(q)}</span>
+                      <span className="flex items-center gap-2 min-w-0">
+                        <span className="text-ink text-[15px] font-medium truncate">{quoterName(q)}</span>
+                        <span className="text-[11px] font-medium text-brand-dark bg-brand-tint border border-brand rounded-full px-2 py-0.5 flex-shrink-0">Verified</span>
+                      </span>
+                      <span className="font-bold text-ink text-lg">{formatNaira(q.total)}</span>
                     </TicketRow>
                     <div className="text-ink-mute text-[13px] mt-1.5">
                       Diagnosis {formatNaira(q.diagnosisFee)} · Labour {formatNaira(q.labour)}
