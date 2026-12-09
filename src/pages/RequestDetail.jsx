@@ -4,7 +4,6 @@ import { api } from '../lib/api.js';
 import { useToast } from '../lib/ToastContext.jsx';
 import { REQUEST_STATUS, formatDate, formatDateTime, formatNaira, humanize, shortId } from '../lib/format.js';
 import Shell from '../components/Shell.jsx';
-import TechRating from '../components/TechRating.jsx';
 import { Field, Input } from '../components/Field.jsx';
 import { Ticket, TicketRow, Badge, SectionTitle, SkeletonCards, EmptyState } from '../components/ui.jsx';
 
@@ -137,7 +136,6 @@ export default function RequestDetail() {
                       </span>
                       <span className="font-bold text-ink text-lg">{formatNaira(q.total)}</span>
                     </TicketRow>
-                    <div className="mt-0.5"><TechRating technicianId={q.technicianId || q.technician?.id} /></div>
                     <div className="text-ink-mute text-[13px] mt-1.5">
                       Diagnosis {formatNaira(q.diagnosisFee)} · Labour {formatNaira(q.labour)}
                     </div>

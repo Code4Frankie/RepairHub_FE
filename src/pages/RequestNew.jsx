@@ -22,7 +22,6 @@ export default function RequestNew() {
     deviceModel: '',
     description: '',
     serviceMode: SERVICE_MODES[0].val,
-    address: '',
     preferredTime: '',
   });
   const [fieldErrors, setFieldErrors] = useState({});
@@ -52,7 +51,6 @@ export default function RequestNew() {
       description: form.description.trim(),
       serviceMode: form.serviceMode,
     };
-    if (form.serviceMode === 'HOME_VISIT') body.address = form.address.trim();
     if (photos.length) body.mediaIds = photos.map((p) => p.id);
     if (form.preferredTime) body.preferredTime = new Date(form.preferredTime).toISOString();
 
@@ -107,34 +105,11 @@ export default function RequestNew() {
             value={form.description} onChange={set('description')} />
         </Field>
 
-        <Field label="Service mode" error={fieldErrors.serviceMode}>
-          <div className="flex flex-col gap-2" role="radiogroup">
-            {SERVICE_MODES.map((m) => {
-              const on = form.serviceMode === m.val;
-              return (
-                <button
-                  key={m.val}
-                  type="button"
-                  role="radio"
-                  aria-checked={on}
-                  onClick={() => setForm((f) => ({ ...f, serviceMode: m.val }))}
-                  className={`flex items-center gap-3 rounded-2xl border px-4 py-3.5 text-left text-[15px] text-ink ${on ? 'bg-brand-tint border-brand' : 'bg-white border-line'}`}
-                >
-                  <span className={`w-5 h-5 rounded-full border-2 flex items-center justify-center flex-shrink-0 ${on ? 'border-brand' : 'border-ink-mute'}`}>
-                    {on && <span className="w-2.5 h-2.5 rounded-full bg-brand" />}
-                  </span>
-                  {m.label}
-                </button>
-              );
-            })}
-          </div>
+        <Field label="How will the device reach the technician?" htmlFor="mode" error={fieldErrors.serviceMode}>
+          <Select id="mode" value={form.serviceMode} onChange={set('serviceMode')}>
+            {SERVICE_MODES.map((m) => <option key={m.val} value={m.val}>{m.label}</option>)}
+          </Select>
         </Field>
-
-        {form.serviceMode === 'HOME_VISIT' && (
-          <Field label="Your address" htmlFor="addr" hint="Where should the technician come? At least 5 characters." error={fieldErrors.address}>
-            <Input id="addr" required minLength={5} maxLength={300} placeholder="12 Allen Avenue, Ikeja" value={form.address} onChange={set('address')} />
-          </Field>
-        )}
 
         <Field label={<>Preferred time <span className="text-ink-mute font-normal">(optional)</span></>} htmlFor="when" error={fieldErrors.preferredTime}>
           <Input id="when" type="datetime-local" value={form.preferredTime} onChange={set('preferredTime')} />
