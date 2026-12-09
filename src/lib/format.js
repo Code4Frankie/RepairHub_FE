@@ -66,7 +66,10 @@ export const PAYMENT_METHODS = [
 
 // How the device gets to the technician. The backend accepts at least DROP_OFF; add the other
 // values your database enum has (check migrations/001_enums_and_lookups.sql) to offer them.
-export const SERVICE_MODES = [{ val: 'DROP_OFF', label: 'I will drop it off' }];
+export const SERVICE_MODES = [
+  { val: 'DROP_OFF', label: 'I will drop it at the workshop' },
+  { val: 'HOME_VISIT', label: 'Technician visits me' },
+];
 
 const ICON_RULES = [
   [/phone|mobile/i, '📱'], [/laptop|computer|pc/i, '💻'], [/tablet/i, '📟'],
