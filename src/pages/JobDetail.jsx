@@ -13,6 +13,7 @@ import { Ticket, TicketRow, Badge, SkeletonCards, EmptyState } from '../componen
 import ChangePanel from '../components/ChangePanel.jsx';
 import ClaimPanel from '../components/ClaimPanel.jsx';
 import SendBackPanel from '../components/SendBackPanel.jsx';
+import ReviewPanel from '../components/ReviewPanel.jsx';
 import PhotoPicker from '../components/PhotoPicker.jsx';
 
 const photoUrl = (p) => (typeof p === 'string' ? p : p?.url || p?.secureUrl || null);
@@ -231,6 +232,7 @@ export default function JobDetail() {
       )}
 
       {!isTech && <SendBackPanel job={job} reload={load} />}
+      {completed && <ReviewPanel job={job} isTech={isTech} />}
       {!isTech && completed && <ClaimPanel job={job} />}
 
       {isTech && isOpen && (
