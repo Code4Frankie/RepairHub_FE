@@ -46,7 +46,7 @@ export function AuthProvider({ children }) {
 export const useAuth = () => useContext(AuthContext);
 
 // Where each role lands after signing in.
-export const homeFor = (role) => (role === 'TECHNICIAN' ? '/tech' : '/home');
+export const homeFor = (role) => (role === 'TECHNICIAN' ? '/tech' : role === 'ADMIN' ? '/admin' : '/home');
 
 // Wrap any route element: <ProtectedRoute><Home /></ProtectedRoute>
 // Pass roles={['CUSTOMER', 'TECHNICIAN']} for screens both roles use. Default: customers only.

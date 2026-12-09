@@ -9,6 +9,13 @@ const NAV_ITEMS = [
   { href: '/profile', icon: '👤', label: 'Profile', match: ['/profile'] },
 ];
 
+const ADMIN_NAV_ITEMS = [
+  { href: '/admin', icon: '✅', label: 'Approvals', match: ['/admin/technician', '/admin'] },
+  { href: '/admin/claims', icon: '🛡️', label: 'Claims', match: ['/admin/claims', '/claim'] },
+  { href: '/admin/jobs', icon: '🧾', label: 'Jobs', match: ['/admin/jobs', '/admin/job'] },
+  { href: '/profile', icon: '👤', label: 'Profile', match: ['/profile'] },
+];
+
 const TECH_NAV_ITEMS = [
   { href: '/tech', icon: '📥', label: 'Inbox', match: ['/tech'] },
   { href: '/jobs', icon: '🧾', label: 'My Jobs', match: ['/jobs', '/job'] },
@@ -43,11 +50,14 @@ export function TopBar({ title, back = false, actionIcon, onAction, actionHref, 
 
 export function BottomNav({ active }) {
   const { user } = useAuth();
-  const items = user?.role === 'TECHNICIAN' ? TECH_NAV_ITEMS : NAV_ITEMS;
+  const items = user?.role === 'TECHNICIAN' ? TECH_NAV_ITEMS : user?.role === 'ADMIN' ? ADMIN_NAV_ITEMS : NAV_ITEMS;
   return (
     <div className="sticky bottom-0 z-20 bg-paper border-t border-line grid max-w-[480px] mx-auto w-full" style={{ gridTemplateColumns: `repeat(${items.length}, minmax(0, 1fr))` }}>
       {items.map((item) => {
-        const isActive = item.match.some((m) => active === m || active.startsWith(m + '/') || (m !== '/' && active.startsWith(m)));
+        // '/admin' is a prefix of every admin path, so the Approvals tab only matches its own pages.
+        const isActive = item.href === '/admin'
+          ? active === '/admin' || active.startsWith('/admin/technician')
+          : item.match.some((m) => active === m || active.startsWith(m + '/') || (m !== '/' && active.startsWith(m)));
         return (
           <Link
             key={item.href}

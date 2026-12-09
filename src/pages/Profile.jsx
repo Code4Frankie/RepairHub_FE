@@ -29,7 +29,7 @@ export default function Profile() {
 
       <Ticket noPerf className="mb-5">
         <TicketRow><span className="text-ink-mute text-[13px]">Phone</span><span className="text-[13px]">{user.phone || '—'}</span></TicketRow>
-        <TicketRow className="mt-1.5"><span className="text-ink-mute text-[13px]">Account type</span><span className="text-[13px]">{user.role === 'TECHNICIAN' ? 'Technician' : 'Customer'}</span></TicketRow>
+        <TicketRow className="mt-1.5"><span className="text-ink-mute text-[13px]">Account type</span><span className="text-[13px]">{{ TECHNICIAN: 'Technician', ADMIN: 'Administrator' }[user.role] || 'Customer'}</span></TicketRow>
       </Ticket>
 
       {user.role === 'TECHNICIAN' && (

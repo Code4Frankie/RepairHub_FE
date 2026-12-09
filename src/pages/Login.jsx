@@ -21,7 +21,7 @@ export default function Login() {
     setLoading(true);
     try {
       const { data } = await api.post('/auth/login', { email: email.trim(), password });
-      if (!['CUSTOMER', 'TECHNICIAN'].includes(data.user.role)) {
+      if (!['CUSTOMER', 'TECHNICIAN', 'ADMIN'].includes(data.user.role)) {
         setError('This account type cannot use this app.');
         return;
       }

@@ -16,6 +16,7 @@ export default function ClaimDetail() {
   const { user } = useAuth();
   const { toast, toastError } = useToast();
   const isTech = user?.role === 'TECHNICIAN';
+  const isAdmin = user?.role === 'ADMIN';
 
   const [claim, setClaim] = useState(null);
   const [error, setError] = useState('');
@@ -23,6 +24,8 @@ export default function ClaimDetail() {
   const [declining, setDeclining] = useState(false);
   const [reason, setReason] = useState('');
   const [note, setNote] = useState('');
+  const [outcome, setOutcome] = useState('UPHELD');
+  const [adminReason, setAdminReason] = useState('');
 
   const load = useCallback(() => {
     api.get(`/claims/${id}`).then(({ data }) => setClaim(data.claim)).catch((e) => setError(e.message));
@@ -123,7 +126,23 @@ export default function ClaimDetail() {
         </form>
       )}
 
-      <Link to={`/job/${claim.jobId}`} className="btn-outline btn-sm inline-flex mt-4">View the job</Link>
+      {/* Admin decision: shown while the claim is unresolved */}
+      {isAdmin && claim.status !== 'RESOLVED' && (
+        <form className="mt-3" onSubmit={(e) => { e.preventDefault(); act(`/admin/claims/${id}/resolve`, { outcome, reason: adminReason.trim() }, 'Claim resolved'); }}>
+          <Field label="Decision">
+            <div className="flex gap-2">
+              <button type="button" className={outcome === 'UPHELD' ? 'btn-primary btn-sm' : 'btn-outline btn-sm'} onClick={() => setOutcome('UPHELD')}>Uphold (customer is right)</button>
+              <button type="button" className={outcome === 'DISMISSED' ? 'btn-primary btn-sm' : 'btn-outline btn-sm'} onClick={() => setOutcome('DISMISSED')}>Dismiss</button>
+            </div>
+          </Field>
+          <Field label="Reason" hint="Required. Both the customer and the technician will read this.">
+            <Textarea required minLength={3} maxLength={1000} value={adminReason} onChange={(e) => setAdminReason(e.target.value)} />
+          </Field>
+          <button type="submit" className="btn-primary btn-sm" disabled={busy || adminReason.trim().length < 3}>Resolve claim</button>
+        </form>
+      )}
+
+      <Link to={isAdmin ? `/admin/job/${claim.jobId}` : `/job/${claim.jobId}`} className="btn-outline btn-sm inline-flex mt-4">View the job</Link>
     </Shell>
   );
 }
