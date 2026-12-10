@@ -45,26 +45,45 @@ const TECH_NAV_ITEMS = [
 
 export function TopBar({ title, back = false, actionIcon, onAction, actionHref, showDot = false }) {
   const navigate = useNavigate();
+  const { user } = useAuth();
   const hasAction = Boolean(actionIcon);
+  const initial = (user?.fullName || '?')[0]?.toUpperCase();
+  const homeHref = user?.role === 'TECHNICIAN' ? '/tech' : user?.role === 'ADMIN' ? '/admin' : '/home';
   return (
-    <div className="sticky top-0 z-20 bg-steel text-ink px-4 py-3.5 flex items-center gap-3 min-h-[60px]">
-      {back ? (
-        <button aria-label="Back" onClick={() => navigate(-1)} className="text-xl leading-none w-8 text-left">←</button>
-      ) : (
-        <LogoMark size={34} />
-      )}
-      <h1 className={`text-[17px] text-ink flex-1 font-medium ${back ? 'text-center' : ''}`}>{title}</h1>
-      {back && !hasAction && <span className="w-8" />}
-      {hasAction && (
-        <button
-          aria-label="action"
-          className="relative w-10 h-10 rounded-full bg-white flex items-center justify-center shadow-sm text-ink"
-          onClick={actionHref ? () => navigate(actionHref) : onAction}
-        >
-          {actionIcon === '🔔' ? <Icon name="bell" size={20} /> : actionIcon}
-          {showDot && <span className="absolute top-2 right-2.5 w-2 h-2 bg-amber rounded-full border-2 border-white" />}
-        </button>
-      )}
+    <div className="sticky top-0 z-20 bg-steel text-ink">
+      <div className="w-full max-w-[1200px] mx-auto px-4 md:px-8 py-3.5 md:py-5 flex items-center gap-3 min-h-[60px]">
+        {back ? (
+          <button
+            aria-label="Back"
+            onClick={() => navigate(-1)}
+            className="text-xl leading-none w-8 text-left md:w-11 md:h-11 md:rounded-full md:bg-white md:shadow-sm md:flex md:items-center md:justify-center md:text-lg"
+          >←</button>
+        ) : (
+          <LogoMark size={34} />
+        )}
+        <h1 className={`text-[17px] md:text-[18px] text-ink flex-1 font-medium ${back ? 'text-center md:text-left' : ''}`}>{title}</h1>
+        {back && !hasAction && <span className="w-8 md:hidden" />}
+        {back && !hasAction && (
+          <Link to={homeHref} aria-label="Home" className="hidden md:flex w-11 h-11 rounded-full bg-white shadow-sm items-center justify-center text-ink">
+            <Icon name="home" size={20} />
+          </Link>
+        )}
+        {hasAction && (
+          <button
+            aria-label="action"
+            className="relative w-10 h-10 rounded-full bg-white flex items-center justify-center shadow-sm text-ink"
+            onClick={actionHref ? () => navigate(actionHref) : onAction}
+          >
+            {actionIcon === '🔔' ? <Icon name="bell" size={20} /> : actionIcon}
+            {showDot && <span className="absolute top-2 right-2.5 w-2 h-2 bg-amber rounded-full border-2 border-white" />}
+          </button>
+        )}
+        {!back && user && (
+          <Link to="/profile" aria-label="Profile" className="hidden md:flex w-10 h-10 rounded-full bg-amber text-white items-center justify-center font-medium">
+            {initial}
+          </Link>
+        )}
+      </div>
     </div>
   );
 }
@@ -79,7 +98,7 @@ export function BottomNav({ active }) {
   const { user } = useAuth();
   const items = user?.role === 'TECHNICIAN' ? TECH_NAV_ITEMS : user?.role === 'ADMIN' ? ADMIN_NAV_ITEMS : NAV_ITEMS;
   return (
-    <div className="sticky bottom-0 z-20 px-4 pb-4 pt-2 max-w-[480px] mx-auto w-full pointer-events-none">
+    <div className="sticky bottom-0 z-20 px-4 pb-4 pt-2 max-w-[480px] mx-auto w-full pointer-events-none md:fixed md:right-8 md:bottom-8 md:w-auto md:max-w-none md:p-0 md:mx-0">
       <nav className="pointer-events-auto bg-white rounded-full border border-line shadow-lg flex items-center justify-around gap-1 p-2">
         {items.map((item) => {
           const on = isActiveItem(item, active);
@@ -106,11 +125,11 @@ export function BottomNav({ active }) {
  * Standard page wrapper: sticky top bar + scrollable content + optional bottom nav.
  * `activePath` is the current location.pathname, used to highlight the right tab.
  */
-export default function Shell({ title, back, showNav = true, activePath = '', actionIcon, onAction, actionHref, showDot, children }) {
+export default function Shell({ title, back, showNav = true, activePath = '', actionIcon, onAction, actionHref, showDot, wide = false, children }) {
   return (
-    <div className="max-w-[480px] mx-auto min-h-screen bg-steel flex flex-col relative">
+    <div className="max-w-[480px] md:max-w-none mx-auto min-h-screen bg-steel flex flex-col relative">
       <TopBar title={title} back={back} actionIcon={actionIcon} onAction={onAction} actionHref={actionHref} showDot={showDot} />
-      <div className="flex-1 px-4 pt-2 pb-6">{children}</div>
+      <div className={`flex-1 w-full mx-auto px-4 md:px-8 pt-2 pb-6 md:pb-28 ${wide ? 'md:max-w-[1200px]' : 'md:max-w-[960px]'}`}>{children}</div>
       {showNav && <BottomNav active={activePath} />}
     </div>
   );

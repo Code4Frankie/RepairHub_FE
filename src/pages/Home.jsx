@@ -20,9 +20,9 @@ export default function Home() {
   }, []);
 
   return (
-    <Shell title="RepairHub" activePath={location.pathname} actionIcon="🔔" actionHref="/notifications" showDot={unread > 0}>
-      <h2 className="text-[24px] text-ink font-bold mt-2">Hello, {user?.fullName?.split(' ')[0]}. 👋</h2>
-      <p className="text-ink-soft text-[14px] mb-5">Get your repair sorted without the guesswork.</p>
+    <Shell title="RepairHub" wide activePath={location.pathname} actionIcon="🔔" actionHref="/notifications" showDot={unread > 0}>
+      <h2 className="text-[24px] md:text-[40px] text-ink font-bold mt-2 md:mt-6">Hello, {user?.fullName?.split(' ')[0]}. 👋</h2>
+      <p className="text-ink-soft text-[14px] md:text-[16px] mb-5 md:mb-8">Get your repair sorted without the guesswork.</p>
 
       <Link to="/request-new" className="btn-primary mb-6 inline-flex">+ New repair request</Link>
 
@@ -31,7 +31,7 @@ export default function Home() {
       {catError && <EmptyState icon="⚠️" text={catError} />}
       {categories && (
         categories.length ? (
-          <div className="grid grid-cols-4 gap-x-2.5 gap-y-4">
+          <div className="grid grid-cols-4 md:grid-cols-6 lg:grid-cols-8 gap-x-2.5 md:gap-x-4 gap-y-4 md:mb-4">
             {categories.map((c) => (
               <Link key={c.id} to={`/request-new?categoryId=${c.id}`} className="category-chip flex flex-col items-center gap-1.5 text-center">
                 <span className="w-full aspect-square rounded-2xl bg-white border border-line flex items-center justify-center text-2xl shadow-sm">{iconForCategory(c.name)}</span>
@@ -43,6 +43,7 @@ export default function Home() {
       )}
 
       <SectionTitle>Your repairs</SectionTitle>
+      <div className="md:grid md:grid-cols-3 md:gap-x-4">
       {[
         ['/requests', '📋', 'Repair requests', 'Your existing requests and their current repair statuses.'],
         ['/jobs', '🔧', 'My jobs', 'Track booked repairs from diagnosis to ready.'],
@@ -59,6 +60,7 @@ export default function Home() {
           </Ticket>
         </Link>
       ))}
+      </div>
     </Shell>
   );
 }
