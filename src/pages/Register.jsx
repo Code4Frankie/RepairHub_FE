@@ -60,7 +60,16 @@ export default function Register() {
   }
 
   return (
-    <div className="max-w-[480px] mx-auto min-h-screen px-4 pt-2">
+    <div className="min-h-screen md:grid md:grid-cols-2">
+      <aside
+        className="hidden md:flex items-center justify-center bg-steel bg-cover bg-center"
+        style={{ backgroundImage: 'url(/img/auth-bg.webp)' }}
+        aria-hidden="true"
+      >
+        <img src="/img/blob.webp" alt="" className="w-[70%] max-w-[460px] select-none" />
+      </aside>
+      <div className="px-4 pt-2 md:px-12 md:flex md:items-center md:justify-center bg-steel">
+      <div className="w-full max-w-[480px] mx-auto md:py-10">
       <div className="py-7 pb-2">
         <LogoMark size={64} className="mb-4" />
         <h1 className="font-display text-ink text-[22px] font-semibold mb-1">{isTech ? 'Join as a technician' : 'Create your account'}</h1>
@@ -104,8 +113,10 @@ export default function Register() {
       </form>
 
       <p className="text-center text-[13px] text-ink-mute mt-4">
-        Already have an account? <Link to="/login" className="text-brand font-semibold">Log in</Link>
+        Already have an account? <Link to="/login" className="text-brand font-semibold">Sign in</Link>
       </p>
+      </div>
+      </div>
     </div>
   );
 }

@@ -4,6 +4,7 @@ import { api } from '../lib/api.js';
 import { useToast } from '../lib/ToastContext.jsx';
 import { REQUEST_STATUS, formatDate, formatDateTime, formatNaira, humanize, shortId } from '../lib/format.js';
 import Shell from '../components/Shell.jsx';
+import TechRating from '../components/TechRating.jsx';
 import { Field, Input } from '../components/Field.jsx';
 import { Ticket, TicketRow, Badge, SectionTitle, SkeletonCards, EmptyState } from '../components/ui.jsx';
 
@@ -88,7 +89,7 @@ export default function RequestDetail() {
   }
 
   return (
-    <Shell title="Repair request" back activePath={location.pathname}>
+    <Shell title="Repair request" back wide activePath={location.pathname}>
       {error && <EmptyState icon="⚠️" text={error} />}
       {!request && !error && <SkeletonCards n={3} />}
 
@@ -127,7 +128,7 @@ export default function RequestDetail() {
               {!quotes && !quotesError && <SkeletonCards n={2} />}
               {quotesError && <EmptyState icon="⚠️" text={quotesError} />}
               {quotes && (
-                quotes.length ? quotes.map((q) => (
+                quotes.length ? <div className="md:grid md:grid-cols-2 xl:grid-cols-3 md:gap-x-4 md:items-start">{quotes.map((q) => (
                   <Ticket key={q.id}>
                     <TicketRow>
                       <span className="flex items-center gap-2 min-w-0">
@@ -136,6 +137,7 @@ export default function RequestDetail() {
                       </span>
                       <span className="font-bold text-ink text-lg">{formatNaira(q.total)}</span>
                     </TicketRow>
+                    <div className="mt-0.5"><TechRating technicianId={q.technicianId || q.technician?.id} /></div>
                     <div className="text-ink-mute text-[13px] mt-1.5">
                       Diagnosis {formatNaira(q.diagnosisFee)} · Labour {formatNaira(q.labour)}
                     </div>
@@ -169,7 +171,7 @@ export default function RequestDetail() {
                       </button>
                     )}
                   </Ticket>
-                )) : <EmptyState icon="📭" text="No quotes yet. Technicians will respond soon." />
+                ))}</div> : <EmptyState icon="📭" text="No quotes yet. Technicians will respond soon." />
               )}
 
               {request.status === 'QUOTED' && quotes?.length > 0 && (
